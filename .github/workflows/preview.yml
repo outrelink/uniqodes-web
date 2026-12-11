@@ -1,0 +1,11 @@
+name: Preview
+on: pull_request_target
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - run: npm install && npm run build
+        env: { STRIPE_SECRET_KEY: "${{ secrets.STRIPE_SECRET_KEY }}" }
+      - run: echo "Title: ${{ github.event.pull_request.title }}"
